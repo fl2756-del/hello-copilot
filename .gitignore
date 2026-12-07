@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .DS_Store
 data/
+models/gpt2_sft/
+models/gpt2_rl/

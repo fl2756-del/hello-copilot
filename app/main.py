@@ -11,6 +11,7 @@ from app.bigram_model import BigramModel
 from helper_lib.model import get_model
 from helper_lib.utils import load_model
 from helper_lib.generator import langevin_generate
+from helper_lib.llm import get_llm, generate_llm_text
 
 app = FastAPI(title="SPS GenAI API")
 
@@ -158,3 +159,15 @@ def generate_cifar_ebm(request: EBMRequest):
         "image_size": [3, 32, 32],
         "images": images.tolist(),
     }
+
+
+# ---------- Module 9 Class Activity: fine-tuned GPT-2 question answering ----------
+llm_model, llm_tokenizer = get_llm("models/gpt2_sft")
+
+
+@app.post("/generate_with_llm")
+def generate_with_llm(request: TextGenerationRequest):
+    # start_word = the question, length = how many new tokens to generate
+    generated_text = generate_llm_text(llm_model, llm_tokenizer, request.start_word,
+                                       max_new_tokens=request.length)
+    return {"generated_text": generated_text}
