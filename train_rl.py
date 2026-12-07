@@ -14,7 +14,7 @@ from helper_lib.rl import format_reward, rl_train_step
 
 STEPS = 300          # policy-gradient updates (one question each)
 SAMPLES = 8          # answers sampled per question (episodes per update)
-MAX_NEW_TOKENS = 48  # answer length during RL (short = fast)
+MAX_NEW_TOKENS = 96  # answer length during RL (short = fast)
 LR = 2e-5
 KL_COEF = 0.02
 START_FROM = "models/gpt2_rl"   # run 2: continue from the run-1 RL model
@@ -42,7 +42,7 @@ def report(title):
         r, _, _ = format_reward(ans)
         total += r
         print(f"Q: {q}\nA: {ans}\n   reward = {r:.2f}\n")
-    print(f"average reward on 5 test questions: {total / 5:.2f} (max 5.0)")
+    print(f"average reward on 5 test questions: {total / 5:.2f} (max 5.5)")
 
 
 report("BEFORE RL")
@@ -76,7 +76,7 @@ def moving_average(values, window=20):
 fig, axes = plt.subplots(1, 2, figsize=(11, 4))
 axes[0].plot(history["reward"], alpha=0.3, label="raw")
 axes[0].plot(moving_average(history["reward"]), lw=2, label="20-step average")
-axes[0].set_title("Mean reward per update (max 5)"); axes[0].set_xlabel("Step"); axes[0].legend()
+axes[0].set_title("Mean reward per update (max 5.5)"); axes[0].set_xlabel("Step"); axes[0].legend()
 axes[1].plot(moving_average(history["success"]), lw=2, color="green")
 axes[1].set_ylim(-0.02, 1.02)
 axes[1].set_title("Success rate: exact start AND end phrase"); axes[1].set_xlabel("Step")

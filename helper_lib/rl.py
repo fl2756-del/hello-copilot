@@ -21,7 +21,7 @@ def _words(text):
 
 
 def format_reward(response):
-    """Shaped reward (like shaped_reward in the Module 11 notebook). Max = 5.0"""
+    """Shaped reward (like shaped_reward in the Module 11 notebook). Max = 5.5"""
     words = _words(response)
     start, end = _words(START_PHRASE), _words(END_PHRASE)
 
@@ -35,7 +35,7 @@ def format_reward(response):
     #    learning signal long before the exact phrase ever appears
     head_words, tail_words = set(words[:8]), set(words[-12:])
     start_soft = 0.5 * sum(w in head_words for w in set(start)) / len(set(start))
-    end_soft = 0.5 * sum(w in tail_words for w in set(end)) / len(set(end))
+    end_soft = 1.0 * sum(w in tail_words for w in set(end)) / len(set(end))
 
     # 3) bonus for the exact phrase
     starts_ok = words[:len(start)] == start
