@@ -171,3 +171,14 @@ def generate_with_llm(request: TextGenerationRequest):
     generated_text = generate_llm_text(llm_model, llm_tokenizer, request.start_word,
                                        max_new_tokens=request.length)
     return {"generated_text": generated_text}
+
+
+# ---------- Assignment 5: GPT-2 post-trained with RL to answer in a fixed format ----------
+rl_model, rl_tokenizer = get_llm("models/gpt2_rl")
+
+
+@app.post("/generate_with_rl_llm")
+def generate_with_rl_llm(request: TextGenerationRequest):
+    generated_text = generate_llm_text(rl_model, rl_tokenizer, request.start_word,
+                                       max_new_tokens=request.length)
+    return {"generated_text": generated_text}
